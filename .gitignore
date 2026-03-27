@@ -1,0 +1,10 @@
+data/raw/
+data/interim/
+outputs/
+.Rhistory
+.RData
+.Rproj.user/
+.quarto/
+*_cache/
+.vscode/
+.env
