@@ -1,5 +1,3 @@
-# connect to setup.R
-source(here("01_setup", "setup.R"))
 
 #paths directories
 
