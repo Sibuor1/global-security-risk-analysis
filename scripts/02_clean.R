@@ -35,7 +35,7 @@ filter(n>1)
 #remove one  zimbabwe entry which is duplicated
 
 gti_clean <- gti_clean |> 
-distinct()
+distinct(country,iso3c,.keep_all=TRUE)
 
 view(gti_clean)
 #convert to panel
@@ -56,9 +56,10 @@ view(gti_panel)
 
 #save the cleaned dataset
 
-saveRDS(gti_clean, file.path(data_interm, "gti_clean.rds"))
-saveRDS(gti_panel, file.path(data_interm, "gti_panel.rds"))
-
+saveRDS(gti_clean, file.path(data_cleaned, "gti_clean.rds"))
+saveRDS(gti_panel, file.path(data_cleaned, "gti_panel.rds"))
+write_csv(gti_clean,file.path(data_cleaned, "gti_clean.csv"))
+write_csv(gti_panel, file.path(data_cleaned, "gti_panel.csv"))
 #close log
 sink(type = 'message')
 sink()
