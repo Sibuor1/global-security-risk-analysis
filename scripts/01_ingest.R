@@ -2,7 +2,8 @@
 source("01_setup/setup.R")
 source("02_config/paths.R")
 
-#start logging
+# start logging
+
 log_file <- file.path(log_dir, "01_ingest.log")
 log_con <- file(log_file, open = 'wt')
 
@@ -22,15 +23,17 @@ gti_raw <- read_excel(
 cat("Basic dataset info:\n")
 cat("rows:",nrow(gti_raw),"columns:",ncol(gti_raw),"\n")
 
-cat("column names:\n")
-print(names(gti_raw))
 
 cat("\n Dataset structure:\n")
 glimpse(gti_raw)
 
-saveRDS(gti_raw,file.path(data_interm,"gti_raw_interim"))
+saveRDS(gti_raw,file.path(data_interm,"gti_raw_interim.rds"))
 
 sink(type = 'message')
 sink()
+
 close(log_con)
+
+
+
 
