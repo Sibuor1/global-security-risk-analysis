@@ -15,7 +15,20 @@ print(as.character(Sys.time()))
 
 gti_raw <- readRDS(file.path(data_interm, "gti_raw_interim.rds"))
 
+continents_raw <- readRDS(file.path(data_interm, "countries_and_continents.rds"))
+head(continents_raw)
 head(gti_raw)
+
+continents_clean <-continents_raw |> 
+mutate(
+    name=na_if(name,""), 
+    official_name_en =na_if(official_name_en,""), 
+    country_final= coalesce(official_name_en,name)
+) |>
+clean_names() |> 
+select(country_final,iso3166_1_alpha_3,continent)
+
+
 
 
 gti_clean <- gti_raw |> 
@@ -57,12 +70,21 @@ mutate(
 
 view(gti_panel)
 
+panel_joined <- gti_panel |> 
+left_join(continents_clean,
+by = c("iso3c"="iso3166_1_alpha_3"))  |> 
+select(-country_final)
+
+
+
 #save the cleaned dataset
 
 saveRDS(gti_clean, file.path(data_cleaned, "gti_clean.rds"))
 saveRDS(gti_panel, file.path(data_cleaned, "gti_panel.rds"))
+saveRDS(panel_joined, file.path(data_cleaned, "panel_joined.rds"))
 write_csv(gti_clean,file.path(data_cleaned, "gti_clean.csv"))
 write_csv(gti_panel, file.path(data_cleaned, "gti_panel.csv"))
+write_csv(panel_joined, file.path(data_cleaned,"panel_joined.csv"))
 #close log
 sink(type = 'message')
 sink()
