@@ -50,7 +50,10 @@ pivot_longer(
 pivot_wider(
     names_from = 'type', 
     values_from = 'value'
-) 
+)  |> 
+mutate(
+    year=as.integer(year)
+)
 
 view(gti_panel)
 
