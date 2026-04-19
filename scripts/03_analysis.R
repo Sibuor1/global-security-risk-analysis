@@ -7,7 +7,7 @@ log_file <- file.path(log_dir, "03_analysis.log")
 log_con <- file(log_file, open = 'wt')
 
 sink(log_con, split = TRUE)
-sink(type = 'message')
+sink(log_con, type = 'message')
 
 cat("starting to log analysis script", as.character(Sys.time()),"\n")
 #load data
