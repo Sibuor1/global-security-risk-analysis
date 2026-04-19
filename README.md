@@ -1,30 +1,44 @@
-# This project looks at data on terrorism from the vision of humanity.I became interested in this data in the wake of recent occurences in the middle east invovling,Israel,Iran and all the other parties
-# The main goal is to analysis and answer questions on the topic of terrorism 
-# The folder strcture is as follows:
-## project structure
+# Global Security Risk Analysis
+
+This project analyzes cross-country terrorism data from the Vision of Humanity Global Terrorism Index. The goal is to answer a set of descriptive questions about terrorism patterns across countries and continents, with a focus on ranking changes over time, regional comparisons, and incident-level patterns in 2022.
+
+This project is part of my effort to build a reproducible portfolio in R for future predoc and master’s applications. It follows a structured workflow with separate scripts for data ingestion, cleaning, analysis, and visualization.
+
+## Data Source
+
+The main data comes from Vision of Humanity's public release data:
+
+- Global Terrorism Index public release data
+- Countries and continents reference data
+
+Source:
+https://www.visionofhumanity.org/public-release-data/
+
+## Project Structure
+
+```text
 Global_security_risk_analysis/
 │
 ├── data/
-│ ├── raw/ # Original data (not tracked in Git)
-│ ├── interim/ # Intermediate datasets
-│ └── cleaned/ # Final analysis-ready data
+│   ├── raw/          # Original source data
+│   ├── interim/      # Intermediate datasets created during cleaning
+│   └── cleaned/      # Final analysis-ready datasets
 │
 ├── scripts/
-│ ├── 01_ingest.R
-│ ├── 02_clean.R
-│ ├── 03_analysis.R
-│ └── 04_visualization.R
+│   ├── 01_ingest.R   # Load raw files and save interim datasets
+│   ├── 02_clean.R    # Clean and reshape data into panel format
+│   ├── 03_analysis.R # Answer analysis questions and create summary tables
+│   └── 04_viz.R      # Create and save visualizations
 │
 ├── outputs/
-│ ├── figures/
-│ ├── tables/
-│ └── logs/
+│   ├── figs/         # Saved figures
+│   ├── logs/         # Script logs
+│   └── tabs/         # Saved tables
 │
 ├── reports/
-│ └── report.qmd
+│   └── report.qmd    # Quarto report
 │
 ├── README.md
 ├── .gitignore
-└── _quarto.yml
-
-The link to the dataset is "  https://www.visionofhumanity.org/public-release-data/"
+├── MAKEFILE
+└── quarto.yml
