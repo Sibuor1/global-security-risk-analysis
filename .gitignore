@@ -1,10 +1,23 @@
+# Data
 data/raw/
 data/interim/
-outputs/
+
+# R / RStudio
 .Rhistory
 .RData
 .Rproj.user/
+
+# Quarto cache
 .quarto/
 *_cache/
+
+# Editor / environment
 .vscode/
 .env
+
+# Logs
+outputs/logs/
+
+# OS files
+.DS_Store
+Thumbs.db
