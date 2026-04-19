@@ -42,3 +42,5 @@ Global_security_risk_analysis/
 ├── .gitignore
 ├── MAKEFILE
 └── quarto.yml
+
+
