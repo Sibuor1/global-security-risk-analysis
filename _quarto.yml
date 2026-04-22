@@ -1,12 +1,16 @@
 project:
   type: website
   output-dir: docs
+  execute-dir: project
+  resources:
+    - outputs/figs/*
+    - outputs/tabs/*
 
 website:
   title: "Global Security Risk Analysis"
   navbar:
     left:
-      - href: reports/report.qmd
+      - href: QuartoReport.qmd
         text: Report
 
 format:
@@ -15,6 +19,7 @@ format:
     toc: true
     number-sections: true
     code-fold: true
+    embed-resources: true
 
 execute:
   echo: false

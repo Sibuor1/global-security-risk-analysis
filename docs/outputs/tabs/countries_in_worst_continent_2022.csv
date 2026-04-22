@@ -1,0 +1,12 @@
+country,iso3c,continent,score,rank
+Colombia,COL,SA,6.032,15
+Chile,CHL,SA,5.937,16
+Peru,PER,SA,2.72,41
+Brazil,BRA,SA,2.617,47
+Venezuela,VEN,SA,2.209,52
+Argentina,ARG,SA,1.868,58
+Ecuador,ECU,SA,1.023,69
+Paraguay,PRY,SA,0.613,73
+Uruguay,URY,SA,0.233,81
+Bolivia,BOL,SA,0,94
+Guyana,GUY,SA,0,94
